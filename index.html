@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saisha Mahadik | Portfolio</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Keyframe Animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes shine {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .shiny-btn {
+      background-size: 200% auto;
+      background-image: linear-gradient(to right, #8b5cf6 0%, #ec4899 50%, #8b5cf6 100%);
+      transition: all 0.5s ease;
+    }
+    .shiny-btn:hover {
+      background-position: right center;
+    }
+
+    .hero-glow {
+      background: radial-gradient(circle at 50% 30%, rgba(139, 92, 246, 0.2) 0%, rgba(15, 23, 42, 0) 70%);
+    }
+
+    /* Scroll Reveal Initial States */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-violet-500 selection:text-white overflow-x-hidden">
+
+  <!-- --- NAVIGATION BAR --- -->
+  <nav class="fixed top-0 w-full bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <a href="#" class="text-xl font-bold bg-gradient-to-r from-violet-400 via-fuchsia-400 to-indigo-400 bg-clip-text text-transparent hover:scale-105 transition-transform duration-300">
+          Saisha Mahadik
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex space-x-8 text-sm font-medium">
+          <a href="#about" class="hover:text-violet-400 transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-violet-400 hover:after:w-full after:transition-all">About</a>
+          <a href="#skills" class="hover:text-violet-400 transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-violet-400 hover:after:w-full after:transition-all">Skills</a>
+          <a href="#experience" class="hover:text-violet-400 transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-violet-400 hover:after:w-full after:transition-all">Experience</a>
+          <a href="#projects" class="hover:text-violet-400 transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-violet-400 hover:after:w-full after:transition-all">Projects</a>
+          <a href="#education" class="hover:text-violet-400 transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-violet-400 hover:after:w-full after:transition-all">Education</a>
+          <a href="#contact" class="hover:text-violet-400 transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-violet-400 hover:after:w-full after:transition-all">Contact</a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <div class="md:hidden">
+          <button id="menu-btn" class="p-2 text-slate-400 hover:text-white focus:outline-none transition-colors" aria-label="Toggle Navigation">
+            <i class="fa-solid fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
+      <a href="#about" class="block py-2 hover:text-violet-400 mobile-link">About</a>
+      <a href="#skills" class="block py-2 hover:text-violet-400 mobile-link">Skills</a>
+      <a href="#experience" class="block py-2 hover:text-violet-400 mobile-link">Experience</a>
+      <a href="#projects" class="block py-2 hover:text-violet-400 mobile-link">Projects</a>
+      <a href="#education" class="block py-2 hover:text-violet-400 mobile-link">Education</a>
+      <a href="#contact" class="block py-2 hover:text-violet-400 mobile-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- --- HERO / ABOUT SECTION --- -->
+  <section id="about" class="relative hero-glow pt-36 pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto overflow-hidden">
+    <div class="space-y-6 reveal">
+      <div class="flex flex-wrap gap-3 items-center">
+        <span class="px-3.5 py-1 bg-violet-500/10 border border-violet-500/30 rounded-full text-violet-300 text-xs font-semibold tracking-wide uppercase transition-all hover:bg-violet-500/20">
+          Software Engineer & DevOps Specialist
+        </span>
+        <span class="px-3.5 py-1 bg-pink-500/10 border border-pink-500/30 rounded-full text-pink-400 text-xs font-semibold tracking-wide uppercase flex items-center gap-1.5 animate-float">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
+          </span>
+          Immediate Joiner
+        </span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight">
+        I build applications & <br />
+        <span class="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-500 bg-clip-text text-transparent">
+          the infrastructure that runs them.
+        </span>
+      </h1>
+
+      <p class="text-lg text-slate-300 max-w-3xl leading-relaxed">
+        Over 2.5+ years of experience shipping production <span class="text-violet-300 font-medium hover:underline">React.js</span>, <span class="text-violet-300 font-medium hover:underline">Next.js</span> & <span class="text-violet-300 font-medium hover:underline">Node.js</span> applications while owning the <span class="text-violet-300 font-medium hover:underline">AWS/Kubernetes</span> infrastructure and CI/CD pipelines that deploy them. I work at the intersection where <em class="text-slate-100 font-serif">"does the code work"</em> meets <em class="text-slate-100 font-serif">"does it survive production."</em>
+      </p>
+      
+      <div class="flex flex-wrap gap-6 pt-2 text-sm text-slate-300">
+        <div class="flex items-center gap-2 hover:text-violet-400 transition-colors">
+          <i class="fa-solid fa-location-dot text-violet-400"></i>
+          Mumbai, Maharashtra, India
+        </div>
+        <div class="flex items-center gap-2 hover:text-violet-400 transition-colors">
+          <i class="fa-solid fa-envelope text-violet-400"></i>
+          <a href="mailto:saishamahadik23@gmail.com" class="hover:text-violet-400 transition-colors">saishamahadik23@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 pt-4">
+        <a href="https://github.com/Saisha-Mahadik" target="_blank" rel="noreferrer" class="p-3 bg-slate-900 hover:bg-slate-800 hover:scale-110 active:scale-95 rounded-xl border border-slate-800 hover:border-violet-500/50 transition-all duration-300 text-slate-200 hover:text-violet-400 shadow-lg hover:shadow-violet-500/10">
+          <i class="fa-brands fa-github text-xl"></i>
+        </a>
+        <a href="https://linkedin.com/in/saisha-mahadik-ba3b6a219" target="_blank" rel="noreferrer" class="p-3 bg-slate-900 hover:bg-slate-800 hover:scale-110 active:scale-95 rounded-xl border border-slate-800 hover:border-violet-500/50 transition-all duration-300 text-slate-200 hover:text-violet-400 shadow-lg hover:shadow-violet-500/10">
+          <i class="fa-brands fa-linkedin text-xl"></i>
+        </a>
+        <a href="#contact" class="shiny-btn px-6 py-3 text-white font-semibold rounded-xl transition-all shadow-lg shadow-violet-500/20 hover:scale-105 active:scale-95 flex items-center gap-2 group">
+          Get in Touch <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- TECHNICAL SKILLS SECTION --- -->
+  <section id="skills" class="py-20 bg-slate-900/50 border-y border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-white mb-12 flex items-center gap-3 reveal">
+        <i class="fa-solid fa-code text-violet-400"></i> Technical Skills
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Web & Backend Development -->
+        <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-violet-500/50 hover:-translate-y-2 hover:shadow-2xl hover:shadow-violet-500/10 transition-all duration-300 group reveal">
+          <div class="text-violet-400 group-hover:scale-110 group-hover:rotate-6 transition-transform mb-4 text-2xl"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3 class="text-lg font-bold text-white mb-3 group-hover:text-violet-300 transition-colors">Frontend & Backend</h3>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-violet-400"></i> Node.js & Express.js</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-violet-400"></i> React.js, Next.js (Next.js 13)</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-violet-400"></i> JavaScript (ES6+), Redux</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-violet-400"></i> Tailwind CSS, REST APIs</li>
+          </ul>
+        </div>
+
+        <!-- Cloud & IaC -->
+        <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-fuchsia-500/50 hover:-translate-y-2 hover:shadow-2xl hover:shadow-fuchsia-500/10 transition-all duration-300 group reveal">
+          <div class="text-fuchsia-400 group-hover:scale-110 group-hover:rotate-6 transition-transform mb-4 text-2xl"><i class="fa-solid fa-cloud"></i></div>
+          <h3 class="text-lg font-bold text-white mb-3 group-hover:text-fuchsia-300 transition-colors">Cloud & IaC</h3>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-fuchsia-400"></i> AWS (EC2, EKS, VPC, ALB, IAM)</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-fuchsia-400"></i> Azure, GCP (Basics)</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-fuchsia-400"></i> Terraform (IaC)</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-fuchsia-400"></i> AWS Well-Architected</li>
+          </ul>
+        </div>
+
+        <!-- CI/CD & Containers -->
+        <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-pink-500/50 hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-500/10 transition-all duration-300 group reveal">
+          <div class="text-pink-400 group-hover:scale-110 group-hover:rotate-6 transition-transform mb-4 text-2xl"><i class="fa-solid fa-server"></i></div>
+          <h3 class="text-lg font-bold text-white mb-3 group-hover:text-pink-300 transition-colors">CI/CD & Containers</h3>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-pink-400"></i> Jenkins (CI/CD Pipelines)</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-pink-400"></i> Docker, Docker Hub</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-pink-400"></i> Kubernetes (EKS, RBAC)</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-pink-400"></i> Prometheus, Grafana, CloudWatch</li>
+          </ul>
+        </div>
+
+        <!-- Scripting & Platforms -->
+        <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-indigo-500/50 hover:-translate-y-2 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300 group reveal">
+          <div class="text-indigo-400 group-hover:scale-110 group-hover:rotate-6 transition-transform mb-4 text-2xl"><i class="fa-solid fa-terminal"></i></div>
+          <h3 class="text-lg font-bold text-white mb-3 group-hover:text-indigo-300 transition-colors">Scripting & Tools</h3>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-indigo-400"></i> Linux, Bash Scripting, Python</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-indigo-400"></i> SQL & Relational Databases</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-indigo-400"></i> OutSystems Low-Code</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-xs text-indigo-400"></i> Git & Version Control</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- --- WORK EXPERIENCE SECTION --- -->
+  <section id="experience" class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-white mb-12 flex items-center gap-3 reveal">
+      <i class="fa-solid fa-briefcase text-violet-400"></i> Work Experience
+    </h2>
+
+    <div class="space-y-8">
+      
+      <!-- Role 1 -->
+      <div class="bg-slate-900/50 hover:bg-slate-900 p-8 rounded-2xl border border-slate-800 hover:border-violet-500/40 transition-all duration-300 shadow-lg hover:shadow-2xl hover:-translate-y-1 reveal">
+        <div class="flex flex-wrap justify-between items-start gap-4 mb-6">
+          <div>
+            <h3 class="text-xl font-bold text-white">Software Engineer</h3>
+            <p class="text-violet-400 font-medium">Finlatics • Mumbai, India</p>
+          </div>
+          <span class="text-xs font-mono bg-slate-800/80 px-3.5 py-1.5 rounded-full text-slate-300 border border-slate-700">
+            Oct 2023 - Present (2 yrs 11 mos)
+          </span>
+        </div>
+        
+        <div class="space-y-4 text-slate-300 text-sm leading-relaxed">
+          <div>
+            <p class="text-violet-300 font-semibold text-xs tracking-wider uppercase mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-code text-violet-400"></i> Software & Full-Stack Development
+            </p>
+            <ul class="list-disc list-inside space-y-1.5 pl-2 text-slate-300">
+              <li>Built scalable RESTful APIs and microservices using <strong class="text-violet-400 font-semibold">Node.js and Express.js</strong>, facilitating asynchronous data processing and integration with React/Next.js frontends.</li>
+              <li>Cut application load time by <strong class="text-violet-400 font-semibold">50% (2s → 1s)</strong> via code splitting, lazy loading, and bundle optimization across production Next.js apps.</li>
+              <li>Led migration of legacy applications to <strong class="text-violet-400 font-semibold">Next.js 13</strong>, improving overall rendering performance and long-term maintainability.</li>
+              <li>Modernized 5+ legacy JavaScript apps into React.js with Redux state management, drastically reducing frontend defects.</li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-violet-300 font-semibold text-xs tracking-wider uppercase mb-2 flex items-center gap-2 pt-2">
+              <i class="fa-solid fa-cubes-stacked text-violet-400"></i> DevOps & Cloud Infrastructure
+            </p>
+            <ul class="list-disc list-inside space-y-1.5 pl-2 text-slate-300">
+              <li>Reduced manual deployment effort by <strong class="text-violet-400 font-semibold">60%</strong> by designing end-to-end Jenkins CI/CD pipelines (build → test → Docker → Kubernetes deploy).</li>
+              <li>Containerized and deployed <strong class="text-violet-400 font-semibold">Node.js</strong> workloads on <strong class="text-violet-400 font-semibold">Amazon EKS/EC2</strong>, managing container lifecycles via Docker Hub.</li>
+              <li>Provisioned AWS infrastructure (VPC, EC2, ALB, IAM, Auto Scaling, Security Groups) using Terraform following AWS Well-Architected best practices.</li>
+              <li>Implemented Prometheus, Grafana, and CloudWatch monitoring, enabling proactive incident detection and higher observability.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role 2 -->
+      <div class="bg-slate-900/50 hover:bg-slate-900 p-8 rounded-2xl border border-slate-800 hover:border-violet-500/40 transition-all duration-300 shadow-lg hover:shadow-2xl hover:-translate-y-1 reveal">
+        <div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+          <div>
+            <h3 class="text-xl font-bold text-white">Web Developer</h3>
+            <p class="text-violet-400 font-medium">Fourty60 - Website Designing & SEO • Mumbai, India</p>
+          </div>
+          <span class="text-xs font-mono bg-slate-800/80 px-3.5 py-1.5 rounded-full text-slate-300 border border-slate-700">
+            Jul 2023 - Oct 2023 (4 mos)
+          </span>
+        </div>
+        <ul class="list-disc list-inside space-y-2 text-slate-300 text-sm leading-relaxed pl-2">
+          <li>Designed responsive web interfaces using JavaScript, HTML5, CSS3, and Bootstrap for industrial clients, ensuring cross-browser compatibility.</li>
+          <li>Developed tailored web applications for industrial clients including <strong class="text-violet-400 font-semibold">Caliber Fastener</strong> and <strong class="text-violet-400 font-semibold">Shrikant Steel Center</strong>.</li>
+          <li>Contributed to a major <strong class="text-violet-400 font-semibold">Piping Project</strong>, implementing responsive web design practices to optimize overall site loading speeds.</li>
+        </ul>
+      </div>
+
+      <!-- Role 3 -->
+      <div class="bg-slate-900/50 hover:bg-slate-900 p-8 rounded-2xl border border-slate-800 hover:border-violet-500/40 transition-all duration-300 shadow-lg hover:shadow-2xl hover:-translate-y-1 reveal">
+        <div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+          <div>
+            <h3 class="text-xl font-bold text-white">Software Development Intern</h3>
+            <p class="text-violet-400 font-medium">Adani Electricity Mumbai Limited • Mumbai, India</p>
+          </div>
+          <span class="text-xs font-mono bg-slate-800/80 px-3.5 py-1.5 rounded-full text-slate-300 border border-slate-700">
+            May 2019 - Jun 2019 (2 mos)
+          </span>
+        </div>
+        <ul class="list-disc list-inside space-y-2 text-slate-300 text-sm leading-relaxed pl-2">
+          <li>Developed a shopping cart web application using the <strong class="text-violet-400 font-semibold">OutSystems</strong> low-code platform with smooth functionality and UI interactions.</li>
+          <li>Documented functional workflows, assisted in troubleshooting, and optimized platform workflow efficiency.</li>
+          <li>Evaluated and validated platform capabilities through hands-on development and functionality testing.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- --- FEATURED PROJECTS SECTION --- -->
+  <section id="projects" class="py-20 bg-slate-900/50 border-y border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-white mb-12 flex items-center gap-3 reveal">
+        <i class="fa-solid fa-folder-open text-violet-400"></i> Featured Projects
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Project 1 -->
+        <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-violet-500/60 hover:-translate-y-2 hover:shadow-2xl hover:shadow-violet-500/10 transition-all duration-300 flex flex-col justify-between group reveal">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <i class="fa-regular fa-folder text-violet-400 text-2xl group-hover:scale-125 transition-transform duration-300"></i>
+              <div class="flex gap-3 text-slate-400">
+                <a href="https://github.com/Saisha-Mahadik" target="_blank" rel="noreferrer" class="hover:text-violet-400 hover:scale-110 transition-all"><i class="fa-brands fa-github text-lg"></i></a>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-violet-300 transition-colors">Node.js Microservices API</h3>
+            <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+              Scalable RESTful microservices backend with JWT authentication, custom middleware, rate limiting, and SQL database integration. Containerized and deployed on EKS.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80">
+            <span class="text-xs font-mono text-violet-300 bg-violet-500/10 hover:bg-violet-500/20 px-2.5 py-1 rounded-md transition-colors">Node.js</span>
+            <span class="text-xs font-mono text-violet-300 bg-violet-500/10 hover:bg-violet-500/20 px-2.5 py-1 rounded-md transition-colors">Express.js</span>
+            <span class="text-xs font-mono text-violet-300 bg-violet-500/10 hover:bg-violet-500/20 px-2.5 py-1 rounded-md transition-colors">Docker</span>
+            <span class="text-xs font-mono text-violet-300 bg-violet-500/10 hover:bg-violet-500/20 px-2.5 py-1 rounded-md transition-colors">SQL</span>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-violet-500/60 hover:-translate-y-2 hover:shadow-2xl hover:shadow-violet-500/10 transition-all duration-300 flex flex-col justify-between group reveal">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <i class="fa-regular fa-folder text-violet-400 text-2xl group-hover:scale-125 transition-transform duration-300"></i>
+              <div class="flex gap-3 text-slate-400">
+                <a href="https://github.com/Saisha-Mahadik" target="_blank" rel="noreferrer" class="hover:text-violet-400 hover:scale-110 transition-all"><i class="fa-brands fa-github text-lg"></i></a>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-violet-300 transition-colors">BookMyShow DevSecOps Pipeline</h3>
+            <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+              Automated end-to-end CI/CD build and security scanning pipeline with container vulnerability assessments against OWASP standards on Amazon EKS.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80">
+            <span class="text-xs font-mono text-violet-300 bg-violet-500/10 hover:bg-violet-500/20 px-2.5 py-1 rounded-md transition-colors">Jenkins</span>
+            <span class="text-xs font-mono text-violet-300 bg-violet-500/10 hover:bg-violet-500/20 px-2.5 py-1 rounded-md transition-colors">Docker</span>
+            <span class="text-xs font-mono text-violet-300 bg-violet-500/10 hover:bg-violet-500/20 px-2.5 py-1 rounded-md transition-colors">AWS EKS</span>
+            <span class="text-xs font-mono text-violet-300 bg-violet-500/10 hover:bg-violet-500/20 px-2.5 py-1 rounded-md transition-colors">Trivy</span>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 hover:border-violet-500/60 hover:-translate-y-2 hover:shadow-2xl hover:shadow-violet-500/10 transition-all duration-300 flex flex-col justify-between group reveal">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <i class="fa-regular fa-folder text-violet-400 text-2xl group-hover:scale-125 transition-transform duration-300"></i>
+              <div class="flex gap-3 text-slate-400">
+                <a href="https://github.com/Saisha-Mahadik" target="_blank" rel="noreferrer" class="hover:text-violet-400 hover:scale-110 transition-all"><i class="fa-brands fa-github text-lg"></i></a>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-violet-300 transition-colors">React & Next.js Dashboard</h3>
+            <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+              Data-driven administrative dashboard connected to Node.js backend. Features dynamic charts, role-based views, and sub-1s load times via code splitting.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80">
+            <span class="text-xs font-mono text-violet-300 bg-violet-500/10 hover:bg-violet-500/20 px-2.5 py-1 rounded-md transition-colors">React.js</span>
+            <span class="text-xs font-mono text-violet-300 bg-violet-500/10 hover:bg-violet-500/20 px-2.5 py-1 rounded-md transition-colors">Next.js</span>
+            <span class="text-xs font-mono text-violet-300 bg-violet-500/10 hover:bg-violet-500/20 px-2.5 py-1 rounded-md transition-colors">Node.js</span>
+            <span class="text-xs font-mono text-violet-300 bg-violet-500/10 hover:bg-violet-500/20 px-2.5 py-1 rounded-md transition-colors">Redux</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- --- EDUCATION & CERTIFICATIONS --- -->
+  <section id="education" class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      
+      <!-- Education -->
+      <div class="reveal">
+        <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+          <i class="fa-solid fa-graduation-cap text-violet-400"></i> Education
+        </h2>
+        <div class="space-y-6">
+          <div class="bg-slate-900/50 p-6 rounded-2xl border border-slate-800 hover:border-violet-500/40 hover:-translate-y-1 transition-all">
+            <h3 class="text-lg font-bold text-white">Bachelor of Engineering (B.E.) - Computer Engineering</h3>
+            <p class="text-slate-400 text-sm mt-1">New Horizon Institute of Technology & Management</p>
+            <span class="text-xs font-mono text-violet-400 mt-3 inline-block bg-violet-500/10 px-2.5 py-1 rounded">2020 - 2023</span>
+          </div>
+          <div class="bg-slate-900/50 p-6 rounded-2xl border border-slate-800 hover:border-violet-500/40 hover:-translate-y-1 transition-all">
+            <h3 class="text-lg font-bold text-white">Diploma in Computer Engineering</h3>
+            <p class="text-slate-400 text-sm mt-1">Vidyalankar Polytechnic</p>
+            <span class="text-xs font-mono text-violet-400 mt-3 inline-block bg-violet-500/10 px-2.5 py-1 rounded">2017 - 2020</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="reveal">
+        <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+          <i class="fa-solid fa-award text-violet-400"></i> Certifications
+        </h2>
+        <div class="space-y-4">
+          <div class="bg-slate-900/50 p-5 rounded-2xl border border-slate-800 hover:border-violet-500/40 hover:-translate-y-1 transition-all">
+            <h3 class="text-md font-bold text-white">Certified DevOps, AWS, Azure, and GCP</h3>
+            <p class="text-slate-400 text-xs mt-1">PaperLive Learning</p>
+          </div>
+          <div class="bg-slate-900/50 p-5 rounded-2xl border border-slate-800 hover:border-violet-500/40 hover:-translate-y-1 transition-all">
+            <h3 class="text-md font-bold text-white">Programming for Everybody (Getting Started with Python)</h3>
+            <p class="text-slate-400 text-xs mt-1">Coursera / Online Certification</p>
+          </div>
+          <div class="bg-slate-900/50 p-5 rounded-2xl border border-slate-800 hover:border-violet-500/40 hover:-translate-y-1 transition-all">
+            <h3 class="text-md font-bold text-white">SQL and Relational Databases 101</h3>
+            <p class="text-slate-400 text-xs mt-1">IBM / Online Certification</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- --- CONTACT & FOOTER --- -->
+  <footer id="contact" class="py-12 bg-slate-950 border-t border-slate-800/80 text-center">
+    <div class="max-w-6xl mx-auto px-4 reveal">
+      <h2 class="text-2xl font-bold text-white mb-3">Let's Connect</h2>
+      <p class="text-slate-400 text-sm mb-6 max-w-md mx-auto">
+        Open to Software Engineering, Full-Stack, and DevOps/Cloud Engineering roles. Feel free to reach out directly!
+      </p>
+      <div class="flex justify-center gap-6 mb-8 text-slate-400">
+        <a href="mailto:saishamahadik23@gmail.com" class="p-3 bg-slate-900 rounded-full border border-slate-800 hover:border-violet-500 hover:text-violet-400 hover:scale-110 transition-all"><i class="fa-solid fa-envelope text-lg"></i></a>
+        <a href="https://linkedin.com/in/saisha-mahadik-ba3b6a219" target="_blank" rel="noreferrer" class="p-3 bg-slate-900 rounded-full border border-slate-800 hover:border-violet-500 hover:text-violet-400 hover:scale-110 transition-all"><i class="fa-brands fa-linkedin text-lg"></i></a>
+        <a href="https://github.com/Saisha-Mahadik" target="_blank" rel="noreferrer" class="p-3 bg-slate-900 rounded-full border border-slate-800 hover:border-violet-500 hover:text-violet-400 hover:scale-110 transition-all"><i class="fa-brands fa-github text-lg"></i></a>
+      </div>
+      <p class="text-xs text-slate-600">
+        © <span id="year"></span> Saisha Mahadik. Built with HTML & Tailwind CSS.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
